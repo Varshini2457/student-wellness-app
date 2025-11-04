@@ -1,18 +1,35 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from "react";
 
+export default function StudentDashboard() {
+  const [showWelcome, setShowWelcome] = useState(true);
+  const [activeSection, setActiveSection] = useState("");
 
-export default function Student() {
-    const navigate= useNavigate();
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowWelcome(false);
+    }, 6000);
+    return () => clearTimeout(timer);
+  }, []);
 
-  const handleNavigation = (path) =>{
-    navigate(path);
+  const handleSectionClick = (section) => {
+    setActiveSection(section);
   };
+
+  const getSectionContent = () => {
+    switch (activeSection) {
+      case "records":
+        return "Your health records include vaccination history, medical reports, and prescriptions securely stored.";
+      case "appointments":
+        return "Book appointments with campus doctors, counselors, or wellness coaches at your convenience.";
+      case "wellness":
+        return "Explore mental health tips, fitness routines, and nutrition guides curated for student life.";
+      default:
+        return "";
+    }
+  };
+
   const buttonStyle = {
-    display: "block",
-    width: "100%",
-    padding: "14px",
-    marginBottom: "16px",
+    padding: "14px 24px",
     background: "linear-gradient(135deg, #009688, #00796b)",
     color: "white",
     border: "none",
@@ -23,90 +40,73 @@ export default function Student() {
     transition: "all 0.3s ease",
   };
 
-  const handleMouseOver = (e) => {
-    e.target.style.background = "linear-gradient(135deg, #26a69a, #00897b)";
-    e.target.style.transform = "scale(1.03)";
-  };
-
-  const handleMouseOut = (e) => {
-    e.target.style.background = "linear-gradient(135deg, #009688, #00796b)";
-    e.target.style.transform = "scale(1)";
-  };
-
   return (
     <div
       style={{
         minHeight: "100vh",
-        width: "100vw",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        flexDirection: "column",
-        background: "linear-gradient(135deg, #a8edea, #fed6e3)",
-        padding: "20px",
+        padding: "40px",
+        background: "linear-gradient(135deg, #e0f7fa, #fce4ec)",
         boxSizing: "border-box",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
       }}
     >
-      <h1
-        style={{
-          marginBottom: "30px",
-          color: "#004d40",
-          fontSize: "3rem",
-          textShadow: "2px 2px 4px rgba(0,0,0,0.2)",
-        }}
-      >
-        Health & Wellness Portal
+      <h1 style={{ fontSize: "2.5rem", color: "#004d40", marginBottom: "30px" }}>
+        Student Dashboard
       </h1>
 
-      <div
-        style={{
-          background: "white",
-          padding: "30px 26px",
-          borderRadius: "16px",
-          boxShadow: "0 6px 14px rgba(0,0,0,0.15)",
-          width: "400px",
-          textAlign: "center",
-          transition: "transform 0.3s ease",
-        }}
-      >
-        <h2 style={{ color: "#00695c", marginBottom: "20px" }}>Welcome, Student</h2>
-
-        <button
-          onClick={() => handleNavigation("/student-portal")}
-          style={buttonStyle}
-          onMouseOver={handleMouseOver}
-          onMouseOut={handleMouseOut}
+      {showWelcome && (
+        <div
+          style={{
+            background: "#ffffff",
+            color: "#004d40",
+            padding: "20px 24px",
+            borderRadius: "12px",
+            boxShadow: "0 6px 16px rgba(0,0,0,0.1)",
+            marginBottom: "24px",
+            fontSize: "1rem",
+            fontWeight: "500",
+            maxWidth: "600px",
+            position: "relative",
+          }}
         >
-          Student Dashboard
-        </button>
+          Welcome to your personalized dashboard! Use the buttons below to explore your health and wellness tools.
+        </div>
+      )}
 
-        <button
-          onClick={() => handleNavigation("/records")}
-          style={buttonStyle}
-          onMouseOver={handleMouseOver}
-          onMouseOut={handleMouseOut}
-        >
+      <div style={{ display: "flex", gap: "20px", flexWrap: "wrap", marginBottom: "30px" }}>
+        <button style={buttonStyle} onClick={() => handleSectionClick("records")}>
           Health Records
         </button>
-
-        <button
-          onClick={() => handleNavigation("/appointments")}
-          style={buttonStyle}
-          onMouseOver={handleMouseOver}
-          onMouseOut={handleMouseOut}
-        >
-          Appointments
+        <button style={buttonStyle} onClick={() => handleSectionClick("appointments")}>
+          Book Appointment
         </button>
-
-        <button
-          onClick={() => handleNavigation("/wellness")}
-          style={buttonStyle}
-          onMouseOver={handleMouseOver}
-          onMouseOut={handleMouseOut}
-        >
+        <button style={buttonStyle} onClick={() => handleSectionClick("wellness")}>
           Wellness Resources
         </button>
       </div>
+
+      {activeSection && (
+        <div
+          style={{
+            background: "#ffffff",
+            color: "#004d40",
+            padding: "20px 24px",
+            borderRadius: "12px",
+            boxShadow: "0 6px 16px rgba(0,0,0,0.1)",
+            fontSize: "1rem",
+            fontWeight: "500",
+            maxWidth: "600px",
+            textAlign: "left",
+          }}
+        >
+          <strong>{activeSection === "records" && "Health Records"}</strong>
+          {activeSection === "appointments" && <strong>Appointments</strong>}
+          {activeSection === "wellness" && <strong>Wellness Resources</strong>}
+          <p style={{ marginTop: "10px" }}>{getSectionContent()}</p>
+        </div>
+      )}
     </div>
   );
 }
